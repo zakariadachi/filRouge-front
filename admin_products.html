@@ -1,0 +1,177 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gérer les Produits - GenesisWare Admin</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+                :root {
+            --primary-bg: #f8f9fa;
+            --secondary-bg: #ffffff;
+            --accent-purple: #8a2be2;
+            --accent-blue: #0088cc;
+            --text-main: #212529;
+            --text-muted: #6c757d;
+            --card-border: rgba(0, 0, 0, 0.1);
+            --neon-shadow-purple: 0 4px 10px rgba(138,43,226,0.2);
+            --neon-shadow-blue: 0 4px 10px rgba(0,136,204,0.2);
+        }
+        body { background-color: var(--primary-bg); color: var(--text-main); font-family: 'Poppins', sans-serif; overflow-x: hidden; }
+        .navbar { background-color: rgba(255, 255, 255, 0.95) !important; backdrop-filter: blur(10px); border-bottom: 1px solid var(--card-border); transition: all 0.3s ease; }
+        .navbar-brand { color: var(--text-main) !important; font-weight: 700; font-size: 1.6rem; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; text-decoration: none;}
+        .navbar-brand i { color: var(--accent-purple); text-shadow: 0 4px 10px rgba(138,43,226,0.2); }
+        a { text-decoration: none; }
+        .sidebar { min-height: calc(100vh - 76px); background-color: var(--secondary-bg); border-right: 1px solid var(--card-border); padding-top: 2rem; }
+        .sidebar-link { display: flex; align-items: center; gap: 10px; color: var(--text-muted); padding: 1rem 1.5rem; border-radius: 8px; margin: 0 1rem 0.5rem; transition: all 0.2s; }
+        .sidebar-link:hover, .sidebar-link.active { background-color: rgba(138,43,226,0.1); color: var(--text-main); }
+        .sidebar-link.active { border-left: 4px solid var(--accent-purple); color: var(--accent-purple); font-weight: bold; }
+        .sidebar-link i { width: 20px; text-align: center; }
+        
+        .btn-game-primary { background: linear-gradient(45deg, var(--accent-purple), #6a1b9a); color: white; border: none; border-radius: 4px; font-weight: 600; padding: 0.5rem 1.5rem; transition: all 0.3s ease; }
+        .btn-game-primary:hover { color: white; transform: translateY(-2px); box-shadow: 0 0 15px rgba(138,43,226,0.8); }
+        
+        .table-modern { --bs-table-bg: transparent; --bs-table-color: var(--text-main); color: var(--text-main); }
+        .table-modern thead th { background-color: rgba(0,0,0,0.05); color: var(--text-muted); font-weight: 600; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px; border-bottom: 2px solid var(--card-border); padding: 1rem; }
+        .table-modern tbody td { padding: 1rem; vertical-align: middle; border-bottom: 1px solid rgba(0,0,0,0.05); transition: background-color 0.2s; }
+        .table-modern tbody tr:hover td { background-color: rgba(0,0,0,0.02); }
+        .action-btn { width: 32px; height: 32px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; transition: all 0.2s; }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand" href="index.html">
+        <i class="fa-solid fa-gamepad"></i> GENESIS<span style="color:var(--text-main);">WARE</span> <span class="badge bg-danger ms-2 fs-6 pb-1">ADMIN</span>
+    </a>
+    <div class="d-flex align-items-center gap-3">
+        <a href="index.html" class="btn btn-sm btn-outline-secondary rounded-pill"><i class="fa-solid fa-store me-1"></i> Quitter</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid flex-grow-1 d-flex p-0">
+    <div class="sidebar d-none d-lg-block" style="width: 250px;">
+        <div class="text-uppercase text-muted small fw-bold px-4 mb-3">Navigation</div>
+        <a href="admin_dashboard.html" class="sidebar-link"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+        <a href="admin_products.html" class="sidebar-link active"><i class="fa-solid fa-boxes-stacked"></i> Produits</a>
+        <a href="admin_categories.html" class="sidebar-link"><i class="fa-solid fa-layer-group"></i> Catégories</a>
+        <a href="admin_orders.html" class="sidebar-link"><i class="fa-solid fa-cart-shopping"></i> Commandes</a>
+    </div>
+
+    <main class="flex-grow-1 p-4 p-lg-5 overflow-auto">
+        <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom border">
+            <div>
+                <h1 class="h3 fw-bold text-dark mb-0"><i class="fa-solid fa-boxes-stacked text-accent-blue me-2" style="color:var(--accent-blue)"></i> L'Arsenal complet</h1>
+                <p class="text-muted small mb-0 mt-1">Gérez votre inventaire et vos prix</p>
+            </div>
+            <a href="admin_products_create.html" class="btn btn-game-primary"><i class="fa-solid fa-plus me-2"></i> Ajouter un Équipement</a>
+        </div>
+
+        <div class="card bg-secondary-bg border shadow-lg rounded-4 overflow-hidden" style="background-color: var(--secondary-bg);">
+            <div class="card-header bg-light border-bottom border p-3 d-flex justify-content-between align-items-center gap-3 flex-wrap">
+                <input type="text" class="form-control bg-light text-dark border w-auto" placeholder="Rechercher..." style="min-width: 250px;">
+                <select class="form-select bg-light text-dark border w-auto">
+                    <option>Toutes les catégories</option>
+                    <option>Souris</option>
+                    <option>Claviers</option>
+                </select>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-modern mb-0 w-100">
+                        <thead>
+                            <tr>
+                                <th class="ps-4">Image</th>
+                                <th>Produit</th>
+                                <th>Catégorie</th>
+                                <th>Prix</th>
+                                <th>Stock</th>
+                                <th class="text-end pe-4">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="ps-4">
+                                    <div class="rounded bg-light border border d-flex align-items-center justify-content-center" style="width:50px; height:50px;">
+                                        <i class="fa-solid fa-computer-mouse text-muted"></i>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="fw-bold text-dark d-block">Viper Pro Wireless</span>
+                                </td>
+                                <td><span class="badge border border text-muted">Souris Gamer</span></td>
+                                <td class="fw-bold" style="color:var(--accent-blue)">129.99 €</td>
+                                <td>
+                                    <span class="badge bg-success bg-opacity-10 text-success border border-success px-2 py-1 rounded-1">En Stock (45)</span>
+                                </td>
+                                <td class="text-end pe-4">
+                                    <button class="btn btn-sm btn-outline-info rounded-1 action-btn ms-1" title="Modifier"><i class="fa-solid fa-pen"></i></button>
+                                    <button class="btn btn-sm btn-outline-danger rounded-1 action-btn ms-1" title="Supprimer"><i class="fa-solid fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="ps-4">
+                                    <div class="rounded bg-light border border d-flex align-items-center justify-content-center" style="width:50px; height:50px;">
+                                        <i class="fa-solid fa-keyboard text-muted"></i>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="fw-bold text-dark d-block">Apex Pro TKL</span>
+                                </td>
+                                <td><span class="badge border border text-muted">Claviers</span></td>
+                                <td class="fw-bold" style="color:var(--accent-blue)">219.99 €</td>
+                                <td>
+                                    <span class="badge bg-success bg-opacity-10 text-success border border-success px-2 py-1 rounded-1">En Stock (12)</span>
+                                </td>
+                                <td class="text-end pe-4">
+                                    <button class="btn btn-sm btn-outline-info rounded-1 action-btn ms-1" title="Modifier"><i class="fa-solid fa-pen"></i></button>
+                                    <button class="btn btn-sm btn-outline-danger rounded-1 action-btn ms-1" title="Supprimer"><i class="fa-solid fa-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="ps-4">
+                                    <div class="rounded bg-light border border d-flex align-items-center justify-content-center" style="width:50px; height:50px;">
+                                        <i class="fa-solid fa-display text-muted"></i>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="fw-bold text-dark d-block">Moniteur 240Hz</span>
+                                </td>
+                                <td><span class="badge border border text-muted">Écrans</span></td>
+                                <td class="fw-bold" style="color:var(--accent-blue)">349.99 €</td>
+                                <td>
+                                    <span class="badge bg-danger bg-opacity-10 text-danger border border-danger px-2 py-1 rounded-1">Rupture (0)</span>
+                                </td>
+                                <td class="text-end pe-4">
+                                    <button class="btn btn-sm btn-outline-info rounded-1 action-btn ms-1" title="Modifier"><i class="fa-solid fa-pen"></i></button>
+                                    <button class="btn btn-sm btn-outline-danger rounded-1 action-btn ms-1" title="Supprimer"><i class="fa-solid fa-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="card-footer bg-light border-top border p-3 d-flex justify-content-end">
+                <nav>
+                    <ul class="pagination pagination-sm m-0 gap-1">
+                        <li class="page-item active"><a class="page-link rounded text-dark border" href="#" style="background:var(--accent-purple);">1</a></li>
+                        <li class="page-item"><a class="page-link rounded bg-light border text-dark" href="#">2</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+

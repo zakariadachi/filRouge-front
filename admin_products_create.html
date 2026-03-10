@@ -1,0 +1,142 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter Produit - GenesisWare Admin</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+                :root {
+            --primary-bg: #f8f9fa;
+            --secondary-bg: #ffffff;
+            --accent-purple: #8a2be2;
+            --accent-blue: #0088cc;
+            --text-main: #212529;
+            --text-muted: #6c757d;
+            --card-border: rgba(0, 0, 0, 0.1);
+            --neon-shadow-purple: 0 4px 10px rgba(138,43,226,0.2);
+            --neon-shadow-blue: 0 4px 10px rgba(0,136,204,0.2);
+        }
+        body { background-color: var(--primary-bg); color: var(--text-main); font-family: 'Poppins', sans-serif; overflow-x: hidden; }
+        .navbar { background-color: rgba(255, 255, 255, 0.95) !important; backdrop-filter: blur(10px); border-bottom: 1px solid var(--card-border); transition: all 0.3s ease; }
+        .navbar-brand { color: var(--text-main) !important; font-weight: 700; font-size: 1.6rem; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; text-decoration: none;}
+        .navbar-brand i { color: var(--accent-purple); text-shadow: 0 4px 10px rgba(138,43,226,0.2); }
+        a { text-decoration: none; }
+        .sidebar { min-height: calc(100vh - 76px); background-color: var(--secondary-bg); border-right: 1px solid var(--card-border); padding-top: 2rem; }
+        .sidebar-link { display: flex; align-items: center; gap: 10px; color: var(--text-muted); padding: 1rem 1.5rem; border-radius: 8px; margin: 0 1rem 0.5rem; transition: all 0.2s; }
+        .sidebar-link:hover, .sidebar-link.active { background-color: rgba(138,43,226,0.1); color: var(--text-main); }
+        .sidebar-link.active { border-left: 4px solid var(--accent-purple); color: var(--accent-purple); font-weight: bold; }
+        .sidebar-link i { width: 20px; text-align: center; }
+        
+        .btn-game-primary { background: linear-gradient(45deg, var(--accent-purple), #6a1b9a); color: white; border: none; border-radius: 4px; font-weight: 600; padding: 0.5rem 1.5rem; transition: all 0.3s ease; }
+        .btn-game-primary:hover { color: white; transform: translateY(-2px); box-shadow: 0 0 15px rgba(138,43,226,0.8); }
+        
+        .form-control, .form-select { background-color: rgba(0,0,0,0.02) !important; border: 1px solid #ced4da !important; color: var(--text-main) !important; border-radius: 6px; padding: 0.75rem 1rem; transition: all 0.3s ease; }
+        .form-control:focus, .form-select:focus { border-color: var(--accent-purple) !important; box-shadow: 0 0 0 0.25rem rgba(138,43,226, 0.25) !important; }
+        .form-label { color: var(--text-muted); font-size: 0.9rem; font-weight: 500; margin-bottom: 0.5rem; }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand" href="index.html">
+        <i class="fa-solid fa-gamepad"></i> GENESIS<span style="color:var(--text-main);">WARE</span> <span class="badge bg-danger ms-2 fs-6 pb-1">ADMIN</span>
+    </a>
+    <div class="d-flex align-items-center gap-3">
+        <a href="index.html" class="btn btn-sm btn-outline-secondary rounded-pill"><i class="fa-solid fa-store me-1"></i> Quitter</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container-fluid flex-grow-1 d-flex p-0">
+    <div class="sidebar d-none d-lg-block" style="width: 250px;">
+        <div class="text-uppercase text-muted small fw-bold px-4 mb-3">Navigation</div>
+        <a href="admin_dashboard.html" class="sidebar-link"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+        <a href="admin_products.html" class="sidebar-link active"><i class="fa-solid fa-boxes-stacked"></i> Produits</a>
+        <a href="admin_categories.html" class="sidebar-link"><i class="fa-solid fa-layer-group"></i> Catégories</a>
+        <a href="admin_orders.html" class="sidebar-link"><i class="fa-solid fa-cart-shopping"></i> Commandes</a>
+    </div>
+
+    <main class="flex-grow-1 p-4 p-lg-5 overflow-auto">
+        <div class="mb-4 pb-3 border-bottom border d-flex justify-content-between align-items-center">
+            <div>
+                <a href="admin_products.html" class="text-muted text-decoration-none small hover-text-blue mb-2 d-inline-block"><i class="fa-solid fa-arrow-left me-1"></i> Retour Ã  l'arsenal</a>
+                <h1 class="h3 fw-bold text-dark mb-0">Déployer un Nouvel Équipement</h1>
+            </div>
+        </div>
+
+        <div class="row w-100">
+            <div class="col-xl-8 mx-auto">
+                <div class="card bg-secondary-bg border shadow-lg rounded-4 p-4 p-md-5" style="background-color: var(--secondary-bg);">
+                    <form action="admin_products.html">
+                        
+                        <div class="row g-4 mb-4">
+                            <div class="col-md-8">
+                                <label for="name" class="form-label">Nom du produit <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border text-muted"><i class="fa-solid fa-tag"></i></span>
+                                    <input type="text" class="form-control" id="name" placeholder="Viper Ultimate 8KHz" required>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="category_id" class="form-label">Catégorie <span class="text-danger">*</span></label>
+                                <select class="form-select" id="category_id" required>
+                                    <option value="" selected disabled>Choisir...</option>
+                                    <option value="1">Souris Gamer</option>
+                                    <option value="2">Claviers Mécaniques</option>
+                                    <option value="3">Casques Audio</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="description" class="form-label">Description détaillée <span class="text-danger">*</span></label>
+                            <textarea class="form-control" id="description" rows="5" placeholder="Décrivez les caractéristiques du produit..." required></textarea>
+                        </div>
+
+                        <div class="row g-4 mb-5">
+                            <div class="col-md-6">
+                                <label for="price" class="form-label">Prix unitaire (€) <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border text-accent-blue fw-bold" style="color:var(--accent-blue)">€</span>
+                                    <input type="number" class="form-control fw-bold" id="price" step="0.01" min="0" placeholder="0.00" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="stock" class="form-label">Stock initial <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border text-muted"><i class="fa-solid fa-cubes"></i></span>
+                                    <input type="number" class="form-control" id="stock" min="0" placeholder="0" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Placeholder minimaliste pour l'image en HTML statique -->
+                        <div class="mb-5 p-4 border border rounded text-center" style="background: rgba(0,0,0,0.2);">
+                            <i class="fa-regular fa-image fa-3x text-muted mb-3"></i>
+                            <h6 class="text-dark">Image du produit (Optionnel dans la vHTML)</h6>
+                            <p class="small text-muted mb-0">L'upload d'image nécessite Laravel. Laissez vide.</p>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-3 pt-4 border-top border">
+                            <a href="admin_products.html" class="btn btn-outline-secondary px-4">Annuler</a>
+                            <button type="submit" class="btn btn-game-primary px-5 fw-bold"><i class="fa-solid fa-rocket me-2"></i> Lancer le produit</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+
